@@ -8,11 +8,13 @@ A structured reference database of 180 injectable and oral compounds used in pep
 |------|-------|
 | Total compounds | 180 |
 | Categories | 15 |
-| Data fields | 19 per compound |
+| Data fields | 20 per compound |
+| FAQ entries | 1,426 across 180 protocols |
+| Searchable questions | 5,134 (questions + variants) |
 | Formats | JSON, CSV |
 | Source | [Dosi Health](https://heydosi.com) |
 | License | CC BY 4.0 |
-| Last updated | 2026-05-11 |
+| Last updated | 2026-05-22 |
 
 ## Categories
 
@@ -56,6 +58,48 @@ Each compound includes:
 - **stacking_info** — Common stacking protocols
 - **research_links** — Links to published research
 - **tags** — Searchable tags
+- **faqs** — FAQ variants for GEO (see below)
+
+## FAQ / GEO Data
+
+Each compound includes a `faqs` array designed for **Generative Engine Optimization (GEO)** — structured Q&A content that AI search engines (ChatGPT, Gemini, Perplexity, Claude) can surface directly in answers.
+
+| Stat | Value |
+|------|-------|
+| Total FAQs | 1,426 across 180 protocols |
+| Total searchable questions | 5,134 (questions + natural-language variants) |
+| FAQ categories | 10 |
+
+### FAQ Categories
+
+| Category | Description |
+|----------|-------------|
+| `identity` | What is this compound, what is it used for |
+| `dosing` | How much to take, dosing ranges and frequency |
+| `duration` | How long to run a cycle, on/off schedules |
+| `preparation` | Reconstitution instructions, BAC water ratios |
+| `benefits` | Therapeutic benefits and mechanisms |
+| `safety` | Side effects, contraindications, warnings |
+| `stacking` | Common stacking protocols and synergies |
+| `storage` | Storage requirements pre- and post-reconstitution |
+| `administration` | Injection sites, routes, subcutaneous vs intramuscular |
+| `pharmacology` | Half-life, mechanism of action, pharmacokinetics |
+
+### FAQ Schema
+
+```json
+{
+  "question": "How do you reconstitute BPC-157?",
+  "answer": "Add 2 mL bacteriostatic water to a 5 mg vial for a concentration of 2.5 mg/mL...",
+  "variants": [
+    "How do I mix BPC-157?",
+    "What is the reconstitution protocol for BPC-157?"
+  ],
+  "category": "preparation"
+}
+```
+
+The `variants` array contains natural-language rephrasings of the same question. Together, `question` + `variants` give the 5,134 total searchable question strings across the dataset.
 
 ## Usage
 
